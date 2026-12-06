@@ -1,0 +1,229 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070405">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Una carta de amor escrita en la oscuridad. Un pequeño universo hecho para ti.">
+  <meta property="og:title" content="Mi más hermosa obsesión">
+  <meta property="og:description" content="Una carta de amor escrita en la oscuridad. Un pequeño universo hecho para ti.">
+  <meta property="og:type" content="website">
+  <title>Mi más hermosa obsesión</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/rose-vintage.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <noscript>
+    <style>
+      .threshold { display: none !important; }
+      body { overflow: auto !important; }
+      #contenido { opacity: 1 !important; visibility: visible !important; transform: none !important; }
+      .chapter-nav, .sound-toggle { opacity: 1 !important; pointer-events: auto !important; }
+      .reveal, .poem__line { opacity: 1 !important; transform: none !important; filter: none !important; }
+    </style>
+  </noscript>
+</head>
+<body class="is-locked">
+  <a class="skip-link" href="#contenido">Ir directo a la carta</a>
+
+  <div class="page-atmosphere" aria-hidden="true">
+    <div class="page-atmosphere__glow page-atmosphere__glow--left"></div>
+    <div class="page-atmosphere__glow page-atmosphere__glow--right"></div>
+    <div class="rain-glass"></div>
+    <div class="grain"></div>
+    <div class="vignette"></div>
+  </div>
+
+  <canvas id="petal-canvas" class="petal-canvas" aria-hidden="true"></canvas>
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" aria-label="Activar música ambiental">
+    <span class="sound-toggle__rings" aria-hidden="true"></span>
+    <svg class="sound-toggle__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path class="sound-icon__waves" d="M5 9v6h3l4 3V6L8 9H5Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+      <path class="sound-icon__off" d="m16 9 5 6m0-6-5 6" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+      <path class="sound-icon__on" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+    </svg>
+    <span class="sound-toggle__label">Música</span>
+  </button>
+
+  <aside class="chapter-nav" aria-label="Capítulos de la carta">
+    <a class="chapter-nav__item" href="#inicio" data-target="inicio" aria-label="Capítulo I: La obsesión">
+      <span class="chapter-nav__roman">I</span>
+      <span class="chapter-nav__label">La obsesión</span>
+    </a>
+    <a class="chapter-nav__item" href="#poema" data-target="poema" aria-label="Capítulo II: La carta">
+      <span class="chapter-nav__roman">II</span>
+      <span class="chapter-nav__label">La carta</span>
+    </a>
+    <a class="chapter-nav__item" href="#mil-vidas" data-target="mil-vidas" aria-label="Capítulo III: Mil vidas">
+      <span class="chapter-nav__roman">III</span>
+      <span class="chapter-nav__label">Mil vidas</span>
+    </a>
+
+  </aside>
+
+  <!-- Pantalla de bienvenida -->
+  <section class="threshold" id="threshold" aria-labelledby="threshold-quote">
+    <div class="threshold__curtain threshold__curtain--left" aria-hidden="true"></div>
+    <div class="threshold__curtain threshold__curtain--right" aria-hidden="true"></div>
+    <div class="threshold__flash" aria-hidden="true"></div>
+
+    <div class="threshold__inner">
+      <div class="threshold__rose-wrap" aria-hidden="true">
+        <span class="threshold__halo"></span>
+        <img class="threshold__rose" src="assets/rose-vintage.webp" width="766" height="1100" alt="">
+        <span class="threshold__dust threshold__dust--one"></span>
+        <span class="threshold__dust threshold__dust--two"></span>
+        <span class="threshold__dust threshold__dust--three"></span>
+      </div>
+
+      <p class="threshold__eyebrow">Te Amo</p>
+      <p class="threshold__quote" id="threshold-quote"></p>
+      <button class="enter-button" id="enter-button" type="button">
+        <span class="enter-button__line" aria-hidden="true"></span>
+        <span>Entrar</span>
+        <span class="enter-button__line" aria-hidden="true"></span>
+      </button>
+      <p class="threshold__whisper">Solo para ti.</p>
+    </div>
+  </section>
+
+  <main id="contenido">
+    <!-- I. Principal -->
+    <section class="hero chapter" id="inicio" aria-labelledby="hero-title">
+      <div class="hero__ornament hero__ornament--top" aria-hidden="true"></div>
+      <div class="hero__lights" aria-hidden="true">
+        <span class="hero__candle-glow hero__candle-glow--one"></span>
+        <span class="hero__candle-glow hero__candle-glow--two"></span>
+      </div>
+
+      <div class="hero__content">
+        <p class="chapter-mark reveal" style="--delay: .15s">
+          <span>Capítulo I</span>
+          <span class="chapter-mark__line" aria-hidden="true"></span>
+          <span>La obsesión</span>
+        </p>
+        <h1 class="hero__title reveal" id="hero-title" style="--delay: .26s">
+          <span>Mi más hermosa</span>
+          <em>obsesión</em>
+        </h1>
+        <p class="hero__subtitle reveal" style="--delay: .42s">No sé en qué momento dejaste de ser una casualidad para convertirte en todo aquello que deseo conservar.</p>
+        <a class="hero__scroll reveal" href="#poema" style="--delay: .58s">
+          <span></span>
+          <svg viewBox="0 0 18 34" fill="none" aria-hidden="true">
+            <path d="M9 1v30M2 24l7 8 7-8" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="hero__visual reveal" style="--delay: .32s">
+        <div class="hero__rose-stage">
+          <span class="hero__rose-halo"></span>
+          <span class="hero__rose-ring hero__rose-ring--one" aria-hidden="true"></span>
+          <span class="hero__rose-ring hero__rose-ring--two" aria-hidden="true"></span>
+          <img class="hero__rose" src="assets/rose-vintage.webp" width="766" height="1100" alt="Una rosa roja victoriana solitaria entre sombras y luz tenue">
+          <span class="hero__petal hero__petal--one" aria-hidden="true"></span>
+          <span class="hero__petal hero__petal--two" aria-hidden="true"></span>
+          <span class="hero__petal hero__petal--three" aria-hidden="true"></span>
+        </div>
+        <p class="hero__visual-caption"><span>Para ti,</span> mi debilidad favorita.</p>
+      </div>
+
+      <div class="hero__side-note" aria-hidden="true">
+        <span>Amor · Destino · Oscuridad</span>
+      </div>
+    </section>
+
+    <!-- II. Poema -->
+    <section class="poem chapter" id="poema" aria-labelledby="poem-title">
+      <div class="poem__ambient" aria-hidden="true"></div>
+      <div class="section-ornament reveal" aria-hidden="true">
+        <img src="assets/ornament.svg" alt="">
+      </div>
+      <p class="chapter-mark reveal" style="--delay: .05s">
+        <span>Capítulo II</span>
+        <span class="chapter-mark__line" aria-hidden="true"></span>
+        <span>La carta</span>
+      </p>
+      <h2 class="section-title section-title--poem reveal" id="poem-title" style="--delay: .12s"> <em>Lo que te quiero decir es</em></h2>
+      <p class="section-copy section-copy--center reveal" style="--delay: .2s">Hay verdades que solo se atreven a existir sobre el papel.</p>
+
+      <div class="letter-stage reveal" style="--delay: .28s">
+        <div class="letter-shadow" aria-hidden="true"></div>
+        <article class="letter" id="poem-card" aria-labelledby="poem-title">
+          <div class="letter__corners" aria-hidden="true">
+            <span class="letter__corner letter__corner--tl"></span>
+            <span class="letter__corner letter__corner--tr"></span>
+            <span class="letter__corner letter__corner--bl"></span>
+            <span class="letter__corner letter__corner--br"></span>
+          </div>
+
+          <header class="letter__header">
+            <p class="letter__meta">Carta para ti <span aria-hidden="true">·</span> Te amo</p>
+            <img class="letter__small-rose" src="assets/rose-line.svg" alt="" aria-hidden="true">
+          </header>
+
+          <div class="poem__text" id="poem-text">
+            <p class="poem__line">Dicen que el amor es un vínculo, un afecto profundo, pero yo no sé de definiciones cuando me atrapa tu mirada.</p>
+            <p class="poem__line">Solo sé que te adueñaste de mis sueños y mis deseos, que me traes exactamente como quieres, y que esta obsesión silenciosa me tiene loco.</p>
+            <p class="poem__line">No busco hacer cosas para ganar tu afecto, las hago para dejar claro que te pertenezco, con una lealtad que no conocía antes de ti.</p>
+            <p class="poem__line">Cuando sonríes, desarmas todas mis sombras; busco mil formas de provocar tu risa solo para quedarme perdido en ella un segundo más.</p>
+            <p class="poem__line">No sé explicar qué es el amor con palabras exactas, pero si me lo preguntas mirando al abismo: te amo, y ya no quiero escapar.</p>
+          </div>
+
+          <footer class="letter__footer">
+            <span class="letter__rule" aria-hidden="true"></span>
+            <span class="letter__seal" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width=".8" opacity=".8"/>
+                <circle cx="24" cy="24" r="17" stroke="currentColor" stroke-width=".5" opacity=".45"/>
+                <path d="M24 34c-7-5-10-9-10-14 0-4 4-6 7-4 2 1 3 3 3 3s1-2 3-3c3-2 7 0 7 4 0 5-3 9-10 14Z" fill="currentColor" opacity=".85"/>
+              </svg>
+            </span>
+            <span class="letter__rule" aria-hidden="true"></span>
+          </footer>
+        </article>
+      </div>
+      <p class="poem__afterword reveal">My one and only love.</p>
+    </section>
+
+    <!-- III. Ella -->
+    <section class="eternity chapter" id="mil-vidas" aria-labelledby="eternity-title">
+      <div class="eternity__visual reveal">
+        <div class="eternity__moon" aria-hidden="true"></div>
+        <div class="eternity__frame">
+          <span class="eternity__frame-line eternity__frame-line--one" aria-hidden="true"></span>
+          <span class="eternity__frame-line eternity__frame-line--two" aria-hidden="true"></span>
+          <img class="eternity__rose" src="assets/rose-vintage.webp" width="766" height="1100" loading="lazy" alt="Rosa negra bajo la luz de una luna pálida">
+        </div>
+        <span class="eternity__infinity" aria-hidden="true">∞</span>
+        <p class="eternity__caption" aria-hidden="true">🖤</p>
+      </div>
+
+      <div class="eternity__content">
+        <p class="chapter-mark reveal" style="--delay: .05s">
+          <span>Capítulo III</span>
+          <span class="chapter-mark__line" aria-hidden="true"></span>
+          <span>Te amo</span>
+        </p>
+        <h2 class="section-title reveal" id="eternity-title" style="--delay: .12s">No sé definir el amor<em>...Pero</em></h2>
+        <p class="eternity__copy reveal" style="--delay: .22s">Si alguna vez dudas de tu lugar en mi vida, quiero que recuerdes esto: no te elegí porque fueras fácil de amar, ni porque el mundo nos lo pusiera sencillo. Te elegí porque incluso el caos se vuelve hermoso cuando estás cerca. Y si un día el destino me pidiera que suelte todo, soltaría todo menos a ti.</p>
+        <div class="eternity__signature reveal" style="--delay: .32s">
+          <span class="eternity__signature-line" aria-hidden="true"></span>
+          <span>Una y otra vez. Sin dudarlo.</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
